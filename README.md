@@ -59,11 +59,11 @@ npm run dev
 
 ## 访问统计
 
-游戏用 [GoatCounter](https://www.goatcounter.com/) 统计两件事：打开游戏算一次访问，走到山顶记一个事件。两者都按“网站/语言”命名，比如 `weiguang-2099.github.io/en`，所以 GitHub Pages 和 itch.io 的数字分得开。GoatCounter 不用 cookie，也不收集个人信息；玩家写的字从不发送，`Stats` 接口本身就不接收任何文字。
+游戏现在不做访问统计：[`src/stats.ts`](src/stats.ts) 里的 `GOATCOUNTER_CODE` 是空字符串，不加载任何统计脚本，走到山顶也不上报。
 
-统计页是 <https://weiguang2099.goatcounter.com>，要登录才能看。站点代码 `weiguang2099` 写在 [`src/stats.ts`](src/stats.ts) 的 `GOATCOUNTER_CODE` 里；换一个 GoatCounter 站点就改这里，推到 `main` 后 GitHub Pages 跟着换，itch.io 要重新 `npm run zip` 再上传一次。把代码改成空字符串就不再加载任何统计脚本。
+统计的代码留着没删。想重新打开，就把 `GOATCOUNTER_CODE` 填成一个 [GoatCounter](https://www.goatcounter.com/) 站点的代码（`https://代码.goatcounter.com` 里的那段），推到 `main` 后 GitHub Pages 跟着换，itch.io 要重新 `npm run zip` 再上传一次。原来用的站点 `weiguang2099` 已经给博客用了，重新打开时要另开一个站点。
 
-在 localhost 上打开不计数，被广告拦截器拦下时也不计数，游戏都照常能玩。想让自己的浏览器不计入，打开一次 `https://weiguang-2099.github.io/road-we-came/#toggle-goatcounter`，看到提示就好了；再打开一次恢复计数。这个开关存在浏览器里，只管 GitHub Pages，itch.io 上的游戏在另一个网址下，不受影响。
+打开后它统计两件事：打开游戏算一次访问，走到山顶记一个事件。两者都按“网站/语言”命名，比如 `weiguang-2099.github.io/en`，所以 GitHub Pages 和 itch.io 的数字分得开。GoatCounter 不用 cookie，也不收集个人信息；玩家写的字从不发送，`Stats` 接口本身就不接收任何文字。在 localhost 上打开不计数，被广告拦截器拦下时也不计数，游戏都照常能玩。
 
 统计脚本固定用 `count.v5.js`，并带上完整性校验（SRI）：它和玩家写的字在同一个页面里运行，地址上的文件一旦被换掉，浏览器就会拒绝执行。要换新版本时，从 GoatCounter 的 [count.js 版本说明](https://www.goatcounter.com/help/countjs-versions) 里同时换文件名和 hash。
 
